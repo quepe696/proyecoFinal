@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <title>BiblioSmart</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header>
+            <div class="logo">📚 BiblioSmart</div>
+            <nav>
+                <button onclick="mostrarCatalogo()">Catálogo</button>
+                <button onclick="mostrarPrestamos()">Mis Préstamos</button>
+            </nav>
+        </header>
+
+        <!-- FIN FORMULARIO -->
+
+        <section id="catalogo">
+            <div class="hero">
+                <h1>Encuentra tu próxima lectura</h1>
+                <p>Busca por título, autor o año</p>
+
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="buscador"
+                        placeholder="Ej. Ciencia ficción, James Clear..."
+                        oninput="buscar()"
+                    />
+                    <button>🔍</button>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    📘<br />Total<br /><strong id="total">0</strong>
+                </div>
+                <div class="stat">
+                    ✅<br />Disponibles<br /><strong id="disp">0</strong>
+                </div>
+                <div class="stat">
+                    ⏳<br />Prestados<br /><strong id="prest">0</strong>
+                </div>
+            </div>
+
+            <div class="books" id="listaCatalogo"></div>
+        </section>
+
+        <section id="prestamos" class="hidden">
+            <div class="hero">
+                <h1>Mis Préstamos</h1>
+                <p>Libros que tienes actualmente prestados</p>
+            </div>
+            <div class="books" id="listaPrestamos"></div>
+        </section>
+
+        <script src="app.js"></script>
+    </body>
+</html>
